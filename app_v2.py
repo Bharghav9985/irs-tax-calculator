@@ -385,7 +385,7 @@ def calculate():
             "detail":"Paid for childcare so you could work? Claim up to $3,000 expenses (1 child) or $6,000 (2+). Credit = 20% of expenses.",
             "action":"Enter daycare expenses in Child care field","form":"Form 2441"})
 
-    any_il = any(w.get("city_data",{}).get("state","") == "IL" for w in w2_list)
+    any_il = any((w.get("city_data") or {}).get("state", "") == "IL" for w in w2_list)
     if any_il:
         tips.append({"id":"il","title":"Illinois property tax & K-12 credits","potential":500,
             "risk":"low","risk_label":"Low Risk","done":False,
